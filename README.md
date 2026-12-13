@@ -181,6 +181,11 @@ Contributions are welcome! Please follow these steps:
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
+## More mods by me
+
+- **[Realistic Body](https://modrinth.com/mod/realistic-body)**: your body changes with what you eat and how you get hurt. [Source](https://github.com/Prarambha369/realistic-body)
+- **[Fuse Items](https://modrinth.com/mod/fuse-items)**: fuse any two items into one that keeps both abilities. [Source](https://github.com/Prarambha369/fuse-items)
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
