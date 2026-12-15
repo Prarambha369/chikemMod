@@ -160,6 +160,7 @@ Note: Goldie Egg is thrown like a vanilla egg and hatches a random Special Chick
 - Updated Fabric API to 0.169.4+26.4
 - Loom 1.20.2, Gradle 9.9.4 (required for the 26.4 toolchain)
 - Port fixes: command permission constant now `CommandPermissionLevels.LEVEL_GAMEMASTERS`, `checkFallDamage` signature change, entity renderer now registered in the vanilla `ENTITY_RENDERER` registry
+- Fixed baby Special Chickems: added matching 16×16 baby textures for all five looks and the renderer now uses them for baby chickens
 
 ### Version 1.5.0
 - Updated to Minecraft 26.3

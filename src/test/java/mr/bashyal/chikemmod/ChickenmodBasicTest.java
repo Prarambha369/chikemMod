@@ -4,6 +4,8 @@ import mr.bashyal.chikemmod.entity.ChickenIdentity;
 import mr.bashyal.chikemmod.entity.GolChickBreedingTracker;
 import org.junit.jupiter.api.Test;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
@@ -101,6 +103,29 @@ public class ChickenmodBasicTest {
         assertTrue(fabricJson.contains(">=0.20.1"), "fabric.mod.json loader dep");
         assertTrue(fabricJson.contains(">=25"), "fabric.mod.json java dep");
         assertFalse(fabricJson.contains("chikemmod.client.mixins.json"), "client mixin entry must be removed");
+    }
+
+    @Test
+    public void testBabyTexturesExistWithExpectedSize() throws Exception {
+        Path dir = findProjectFile(Path.of("src", "main", "resources", "assets", "chikem-mod",
+                "textures", "entity").toString());
+        assertNotNull(dir, "entity texture directory not found");
+        String[] babyTextures = {
+                "mountable_chicken_baby.png",
+                "mountable_chicken_speed_baby.png",
+                "mountable_chicken_dash_baby.png",
+                "mountable_chicken_slow_fall_baby.png",
+                "mountable_chicken_luck_baby.png",
+        };
+        for (String name : babyTextures) {
+            Path file = dir.resolve(name);
+            assertTrue(Files.exists(file), "missing baby texture: " + name);
+            BufferedImage image = ImageIO.read(file.toFile());
+            assertNotNull(image, "unreadable baby texture: " + name);
+            // BabyChickenModel samples a 16x16 sheet, unlike the 64x32 adult sheet.
+            assertEquals(16, image.getWidth(), name + " width");
+            assertEquals(16, image.getHeight(), name + " height");
+        }
     }
 
     @Test

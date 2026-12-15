@@ -31,6 +31,18 @@ public class MountableChickenRenderer extends ChickenRenderer {
     private static final Identifier LUCK = Identifier.fromNamespaceAndPath(
             ChikemMod.MOD_ID, "textures/entity/mountable_chicken_luck.png");
 
+    // Babies use the separate BabyChickenModel, whose UV layout is a 16x16 sheet.
+    private static final Identifier BASE_BABY = Identifier.fromNamespaceAndPath(
+            ChikemMod.MOD_ID, "textures/entity/mountable_chicken_baby.png");
+    private static final Identifier SPEED_BABY = Identifier.fromNamespaceAndPath(
+            ChikemMod.MOD_ID, "textures/entity/mountable_chicken_speed_baby.png");
+    private static final Identifier DASH_BABY = Identifier.fromNamespaceAndPath(
+            ChikemMod.MOD_ID, "textures/entity/mountable_chicken_dash_baby.png");
+    private static final Identifier SLOW_FALL_BABY = Identifier.fromNamespaceAndPath(
+            ChikemMod.MOD_ID, "textures/entity/mountable_chicken_slow_fall_baby.png");
+    private static final Identifier LUCK_BABY = Identifier.fromNamespaceAndPath(
+            ChikemMod.MOD_ID, "textures/entity/mountable_chicken_luck_baby.png");
+
     public MountableChickenRenderer(EntityRendererProvider.Context context) {
         super(context);
     }
@@ -51,12 +63,13 @@ public class MountableChickenRenderer extends ChickenRenderer {
     @Override
     public Identifier getTextureLocation(ChickenRenderState state) {
         if (state instanceof MountableChickenState mine) {
+            boolean baby = mine.isBaby;
             return switch (mine.chickenType) {
-                case "SPEED" -> SPEED;
-                case "DASH" -> DASH;
-                case "SLOW_FALL" -> SLOW_FALL;
-                case "LUCK" -> LUCK;
-                default -> BASE;
+                case "SPEED" -> baby ? SPEED_BABY : SPEED;
+                case "DASH" -> baby ? DASH_BABY : DASH;
+                case "SLOW_FALL" -> baby ? SLOW_FALL_BABY : SLOW_FALL;
+                case "LUCK" -> baby ? LUCK_BABY : LUCK;
+                default -> baby ? BASE_BABY : BASE;
             };
         }
         return super.getTextureLocation(state);
