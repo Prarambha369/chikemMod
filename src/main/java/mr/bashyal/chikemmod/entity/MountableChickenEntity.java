@@ -210,11 +210,11 @@ public class MountableChickenEntity extends Chicken {
     }
 
     @Override
-    protected void checkFallDamage(double heightDifference, boolean onGround, net.minecraft.world.level.block.state.BlockState state, net.minecraft.core.BlockPos pos) {
+    protected void checkFallDamage(boolean onGround, net.minecraft.world.level.block.state.BlockState state, net.minecraft.core.BlockPos pos) {
         if ("SLOW_FALL".equals(getChickenType())) {
             this.fallDistance = 0.0F;
         } else {
-            super.checkFallDamage(heightDifference, onGround, state, pos);
+            super.checkFallDamage(onGround, state, pos);
         }
     }
 }

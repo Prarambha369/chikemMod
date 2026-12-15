@@ -4,6 +4,8 @@ import mr.bashyal.chikemmod.entity.ChickenIdentity;
 import mr.bashyal.chikemmod.entity.GolChickBreedingTracker;
 import org.junit.jupiter.api.Test;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
@@ -89,18 +91,41 @@ public class ChickenmodBasicTest {
         try (var in = Files.newInputStream(propsPath)) {
             props.load(in);
         }
-        assertEquals("26.3", props.getProperty("minecraft_version"));
+        assertEquals("26.4", props.getProperty("minecraft_version"));
         assertEquals("0.20.1", props.getProperty("loader_version"));
-        assertEquals("0.165.2+26.3", props.getProperty("fabric_version"));
-        assertEquals("1.5.0", props.getProperty("mod_version"));
+        assertEquals("0.169.4+26.4", props.getProperty("fabric_version"));
+        assertEquals("1.5.1", props.getProperty("mod_version"));
         assertEquals("chikem-mod", props.getProperty("mod_id"));
         assertNull(props.getProperty("yarn_mappings"), "yarn_mappings must be removed");
 
         String fabricJson = Files.readString(fabricPath);
-        assertTrue(fabricJson.contains("~26.3"), "fabric.mod.json minecraft dep must be ~26.3");
+        assertTrue(fabricJson.contains("~26.4"), "fabric.mod.json minecraft dep must be ~26.4");
         assertTrue(fabricJson.contains(">=0.20.1"), "fabric.mod.json loader dep");
         assertTrue(fabricJson.contains(">=25"), "fabric.mod.json java dep");
         assertFalse(fabricJson.contains("chikemmod.client.mixins.json"), "client mixin entry must be removed");
+    }
+
+    @Test
+    public void testBabyTexturesExistWithExpectedSize() throws Exception {
+        Path dir = findProjectFile(Path.of("src", "main", "resources", "assets", "chikem-mod",
+                "textures", "entity").toString());
+        assertNotNull(dir, "entity texture directory not found");
+        String[] babyTextures = {
+                "mountable_chicken_baby.png",
+                "mountable_chicken_speed_baby.png",
+                "mountable_chicken_dash_baby.png",
+                "mountable_chicken_slow_fall_baby.png",
+                "mountable_chicken_luck_baby.png",
+        };
+        for (String name : babyTextures) {
+            Path file = dir.resolve(name);
+            assertTrue(Files.exists(file), "missing baby texture: " + name);
+            BufferedImage image = ImageIO.read(file.toFile());
+            assertNotNull(image, "unreadable baby texture: " + name);
+            // BabyChickenModel samples a 16x16 sheet, unlike the 64x32 adult sheet.
+            assertEquals(16, image.getWidth(), name + " width");
+            assertEquals(16, image.getHeight(), name + " height");
+        }
     }
 
     @Test
