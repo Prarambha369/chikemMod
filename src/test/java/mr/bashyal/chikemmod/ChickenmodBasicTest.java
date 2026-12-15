@@ -89,15 +89,15 @@ public class ChickenmodBasicTest {
         try (var in = Files.newInputStream(propsPath)) {
             props.load(in);
         }
-        assertEquals("26.3", props.getProperty("minecraft_version"));
+        assertEquals("26.4", props.getProperty("minecraft_version"));
         assertEquals("0.20.1", props.getProperty("loader_version"));
-        assertEquals("0.165.2+26.3", props.getProperty("fabric_version"));
-        assertEquals("1.5.0", props.getProperty("mod_version"));
+        assertEquals("0.169.4+26.4", props.getProperty("fabric_version"));
+        assertEquals("1.5.1", props.getProperty("mod_version"));
         assertEquals("chikem-mod", props.getProperty("mod_id"));
         assertNull(props.getProperty("yarn_mappings"), "yarn_mappings must be removed");
 
         String fabricJson = Files.readString(fabricPath);
-        assertTrue(fabricJson.contains("~26.3"), "fabric.mod.json minecraft dep must be ~26.3");
+        assertTrue(fabricJson.contains("~26.4"), "fabric.mod.json minecraft dep must be ~26.4");
         assertTrue(fabricJson.contains(">=0.20.1"), "fabric.mod.json loader dep");
         assertTrue(fabricJson.contains(">=25"), "fabric.mod.json java dep");
         assertFalse(fabricJson.contains("chikemmod.client.mixins.json"), "client mixin entry must be removed");

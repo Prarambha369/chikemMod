@@ -9,10 +9,16 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.animal.chicken.Chicken;
 
 /**
  * Client-side initializer for ChickenMod.
@@ -43,10 +49,10 @@ public class ChickenmodClient implements ClientModInitializer {
                 DASH_CATEGORY
         ));
 
-        // Register mountable chicken renderer
-        EntityRendererRegistry.register(ModEntities.MOUNTABLE_CHICKEN,
-                MountableChickenRenderer::new
-        );
+        // Register mountable chicken renderer. Minecraft 26.4 moved entity renderers from
+        // Fabric's EntityRendererRegistry into the BuiltInClientRegistries.ENTITY_RENDERER
+        // registry, keyed by the entity type's id (same mechanism vanilla uses).
+        registerMountableChickenRenderer();
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player == null || !dashKey.consumeClick()) {
@@ -58,5 +64,14 @@ public class ChickenmodClient implements ClientModInitializer {
                 ClientPlayNetworking.send(DashRequestC2SPayload.INSTANCE);
             }
         });
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void registerMountableChickenRenderer() {
+        Identifier entityId = BuiltInRegistries.ENTITY_TYPE.getKey(ModEntities.MOUNTABLE_CHICKEN);
+        ResourceKey<EntityRendererProvider<?>> key =
+                ResourceKey.create(ClientRegistries.ENTITY_RENDERER, entityId);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, key,
+                (EntityRendererProvider<Chicken>) MountableChickenRenderer::new);
     }
 }

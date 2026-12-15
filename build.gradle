@@ -1,7 +1,7 @@
 import org.gradle.api.file.DuplicatesStrategy
 
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.19.4'
+    id 'net.fabricmc.fabric-loom' version '1.20.2'
     id 'maven-publish'
 }
 

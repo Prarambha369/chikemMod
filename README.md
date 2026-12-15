@@ -1,11 +1,11 @@
 <div align="center">
 
 ![Chikem Mod Banner](https://github.com/Prarambha369/chikemMod/blob/main/src/main/resources/assets/CHICKEMMOD.png?raw=true)
-[![Minecraft Version](https://img.shields.io/badge/Minecraft-26.3-green?style=flat-square)](https://www.minecraft.net/)
+[![Minecraft Version](https://img.shields.io/badge/Minecraft-26.4-green?style=flat-square)](https://www.minecraft.net/)
 [![Fabric Loader](https://img.shields.io/badge/Fabric%20Loader-0.20.1%2B-blue?style=flat-square)](https://fabricmc.net/use/)
 [![Java](https://img.shields.io/badge/Java-25%2B-orange?style=flat-square)](https://adoptium.net/)
 
-A comprehensive Fabric mod for Minecraft 26.3 that enhances gameplay with custom features and mechanics.
+A comprehensive Fabric mod for Minecraft 26.4 that enhances gameplay with custom features and mechanics.
 </div>
 
 ---
@@ -22,7 +22,7 @@ A comprehensive Fabric mod for Minecraft 26.3 that enhances gameplay with custom
 Before building or using this mod, ensure you have:
 
 - **Java 25** or higher installed ([Download](https://adoptium.net/))
-- **Minecraft 26.3** (Java Edition)
+- **Minecraft 26.4** (Java Edition)
 - **Fabric Loader 0.20.1** or higher ([Installation Guide](https://fabricmc.net/use/))
 - **Fabric API** (installed separately, or resolved automatically by Modrinth)
 
@@ -30,7 +30,7 @@ Before building or using this mod, ensure you have:
 
 ### For Players
 
-1. Install [Fabric Loader](https://fabricmc.net/use/) for Minecraft 26.3
+1. Install [Fabric Loader](https://fabricmc.net/use/) for Minecraft 26.4
 2. Download the latest release from [Releases](https://github.com/Prarambha369/chikemMod/releases) or [Modrinth](https://modrinth.com/mod/chikem-mod) — Modrinth can resolve Fabric API for you
 3. Place the `.jar` file in your `.minecraft/mods` folder
 4. Launch Minecraft with the Fabric profile
@@ -125,10 +125,10 @@ chikem-mod/
 
 ### Release Build
 ```bash
-./gradlew clean remapJar
+./gradlew clean build
 ```
 
-The release-ready remapped JAR will be located in `build/libs/` as `chikem-mod-<version>.jar`.
+The release-ready JAR will be located in `build/libs/` as `chikem-mod-<version>.jar`.
 
 ## Probability & Loot Rates
 
@@ -151,11 +151,17 @@ When **both parent chickens are fed GolChick Food** before breeding:
 
 Included structure chest pools: simple dungeon, abandoned mineshaft, desert pyramid, jungle temple, stronghold corridor, ancient city, end city treasure, and bastion treasure. Structure counts: GolChick Food 1–2, Goldie Egg 1.
 
-Note: Goldie Egg uses vanilla egg behavior — it hatches a plain chick, not a Special Chickem.
+Note: Goldie Egg is thrown like a vanilla egg and hatches a random Special Chickem, not a plain chick.
 
 ## Changelog
 
-### Version 1.5.0 (Current)
+### Version 1.5.1 (Current)
+- Updated to Minecraft 26.4
+- Updated Fabric API to 0.169.4+26.4
+- Loom 1.20.2, Gradle 9.9.4 (required for the 26.4 toolchain)
+- Port fixes: command permission constant now `CommandPermissionLevels.LEVEL_GAMEMASTERS`, `checkFallDamage` signature change, entity renderer now registered in the vanilla `ENTITY_RENDERER` registry
+
+### Version 1.5.0
 - Updated to Minecraft 26.3
 - Updated Fabric Loader requirement to 0.20.1+
 - Migrated to official Mojang mappings (MojMap); Yarn removed
