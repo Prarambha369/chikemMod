@@ -155,7 +155,11 @@ Note: Goldie Egg is thrown like a vanilla egg and hatches a random Special Chick
 
 ## Changelog
 
-### Version 1.5.1 (Current)
+### Version 1.5.2 (Current)
+- Fixed Dashclaw's dash: it now really moves the chickem, in the direction you are facing
+- Fixed the default dash key: it is J again (it was Home on Minecraft 26.4)
+
+### Version 1.5.1
 - Updated to Minecraft 26.4
 - Updated Fabric API to 0.169.4+26.4
 - Loom 1.20.2, Gradle 9.9.4 (required for the 26.4 toolchain)

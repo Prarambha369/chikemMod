@@ -45,7 +45,7 @@ public class ChickenmodClient implements ClientModInitializer {
         dashKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.chikem-mod.dash",
                 InputConstants.Type.KEYBOARD,
-                74,
+                InputConstants.KEY_J,
                 DASH_CATEGORY
         ));
 
