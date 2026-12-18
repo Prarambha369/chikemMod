@@ -155,7 +155,11 @@ Note: Goldie Egg is thrown like a vanilla egg and hatches a random Special Chick
 
 ## Changelog
 
-### Version 1.5.2 (Current)
+### Version 1.5.3 (Current)
+- Fixed Dashclaw's brief slowdown after a dash: the ridden chickem is now really slowed for a short moment after each dash, in singleplayer and on servers (the rider's client receives it too)
+- The dash cooldown is unchanged (still 5 seconds)
+
+### Version 1.5.2
 - Fixed Dashclaw's dash: it now really moves the chickem, in the direction you are facing
 - Fixed the default dash key: it is J again (it was Home on Minecraft 26.4)
 

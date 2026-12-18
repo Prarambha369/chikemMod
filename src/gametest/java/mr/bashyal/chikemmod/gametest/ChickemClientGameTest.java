@@ -31,6 +31,7 @@ public class ChickemClientGameTest implements FabricClientGameTest {
         server.runCommand("gamemode survival @a");
         server.runCommand("difficulty peaceful");
         dash(context, server, where);
+        dashSlowdown(context, server, where);
         slowFall(context, server, where);
         luck(context, server, where);
     }
@@ -45,6 +46,33 @@ public class ChickemClientGameTest implements FabricClientGameTest {
         check(first[0] > 3 && first[1] > 3, where + ": dash did not move the chickem forward");
         check(Math.abs(early[0]) < 0.5 && Math.abs(early[1]) < 0.5, where + ": dash ignored its cooldown");
         check(second[0] > 3 && second[1] > 3, where + ": dash did not recharge");
+    }
+
+    /** Checks the brief slowdown after a dash: applied on the server, synced to the rider, and then over. */
+    private static void dashSlowdown(ClientGameTestContext context, TestServerContext server, String where) {
+        mount(context, server, "DASH", 0);
+        context.getInput().pressKey(InputConstants.KEY_J);
+        context.waitTicks(2);
+
+        boolean slowingServer = server.computeOnServer(s -> chickem(player(s)).isDashSlowingDown());
+        boolean slowingClient = context.computeOnClient(client ->
+                ((MountableChickenEntity) client.player.getVehicle()).isDashSlowingDown());
+        float slowedSpeed = context.computeOnClient(client ->
+                ((MountableChickenEntity) client.player.getVehicle()).getRiddenSpeed());
+
+        context.waitTicks(MountableChickenEntity.DASH_SLOWDOWN_TICKS + 5);
+
+        boolean stillSlowingServer = server.computeOnServer(s -> chickem(player(s)).isDashSlowingDown());
+        float normalSpeed = context.computeOnClient(client ->
+                ((MountableChickenEntity) client.player.getVehicle()).getRiddenSpeed());
+        LOGGER.info("{} post-dash slowdown: server {}, client {}, ridden speed {} -> {}, still slowing after {} ticks: server {}",
+                where, slowingServer, slowingClient, slowedSpeed, normalSpeed,
+                MountableChickenEntity.DASH_SLOWDOWN_TICKS + 5, stillSlowingServer);
+
+        check(slowingServer, where + ": server did not apply the post-dash slowdown");
+        check(slowingClient, where + ": rider client did not receive the post-dash slowdown");
+        check(slowedSpeed < normalSpeed * 0.75F, where + ": post-dash slowdown did not reduce the ridden speed");
+        check(!stillSlowingServer, where + ": post-dash slowdown outlasted its duration");
     }
 
     /** Presses the default dash key; returns the distance moved towards where the rider looks (west) on {client, server}. */

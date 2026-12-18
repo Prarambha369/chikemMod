@@ -24,11 +24,19 @@ import net.minecraft.world.phys.Vec3;
 
 public class MountableChickenEntity extends Chicken {
     private static final EntityDataAccessor<String> CHICKEN_TYPE_DATA = SynchedEntityData.defineId(MountableChickenEntity.class, EntityDataSerializers.STRING);
+    /** Remaining ticks of the short slowdown after a dash. Synced so the rider's client applies it too. */
+    private static final EntityDataAccessor<Integer> DASH_SLOWDOWN_TICKS_DATA = SynchedEntityData.defineId(MountableChickenEntity.class, EntityDataSerializers.INT);
+
+    /** How long the slowdown after a dash lasts, in ticks. Deliberately much shorter than {@link #DASH_COOLDOWN_TICKS}. */
+    public static final int DASH_SLOWDOWN_TICKS = 20;
+    /** The dash cooldown, unchanged by the slowdown. */
+    private static final int DASH_COOLDOWN_TICKS = 100;
+    /** Fraction of movement speed kept while the post-dash slowdown is active. */
+    private static final double DASH_SLOWDOWN_SPEED_FACTOR = 0.5;
 
     private static final String CHICKEN_TYPE_KEY = "ChickenType";
     private int dashCooldown = 0;
     private int luckEffectTimer = 0;
-    private boolean dashSlowdown = false;
 
     public MountableChickenEntity(EntityType<? extends MountableChickenEntity> entityType, Level level) {
         super(entityType, level);
@@ -42,6 +50,7 @@ public class MountableChickenEntity extends Chicken {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(CHICKEN_TYPE_DATA, "NORMAL");
+        builder.define(DASH_SLOWDOWN_TICKS_DATA, 0);
     }
 
     @Override
@@ -68,6 +77,20 @@ public class MountableChickenEntity extends Chicken {
 
     public ChickenIdentity getIdentity() {
         return ChickenIdentity.byTypeKey(getChickenType());
+    }
+
+    /** True while the short slowdown after a dash is active, on both the server and the rider's client. */
+    public boolean isDashSlowingDown() {
+        return this.entityData.get(DASH_SLOWDOWN_TICKS_DATA) > 0;
+    }
+
+    /** The movement speed the rider's input is scaled by this tick, after the post-dash slowdown. */
+    public float getRiddenSpeed() {
+        return this.getSpeed();
+    }
+
+    private void setDashSlowdownTicks(int ticks) {
+        this.entityData.set(DASH_SLOWDOWN_TICKS_DATA, Math.max(0, ticks));
     }
 
     /** Apply display custom name = random pool name + type title (Task 4 naming). Visible above head. */
@@ -161,8 +184,8 @@ public class MountableChickenEntity extends Chicken {
 
             AttributeInstance speedInstance = this.getAttribute(Attributes.MOVEMENT_SPEED);
             double speedAttr = speedInstance != null ? speedInstance.getValue() : 0.25;
-            if ("DASH".equals(getChickenType()) && dashSlowdown) {
-                speedAttr *= 0.5;
+            if (isDashSlowingDown()) {
+                speedAttr *= DASH_SLOWDOWN_SPEED_FACTOR;
             }
             this.setSpeed((float) speedAttr);
             super.travel(new Vec3(strafe, movementInput.y, forward));
@@ -181,8 +204,8 @@ public class MountableChickenEntity extends Chicken {
             if (getControllingPassenger() instanceof ServerPlayer rider) {
                 rider.connection.send(new ClientboundSetEntityMotionPacket(this));
             }
-            dashCooldown = 100;
-            dashSlowdown = true;
+            dashCooldown = DASH_COOLDOWN_TICKS;
+            setDashSlowdownTicks(DASH_SLOWDOWN_TICKS);
         }
     }
 
@@ -193,8 +216,13 @@ public class MountableChickenEntity extends Chicken {
         if (dashCooldown > 0) {
             dashCooldown--;
         }
-        if (dashCooldown <= 0) {
-            dashSlowdown = false;
+        // The slowdown is server-authoritative and synced through entity data, so the rider's
+        // client (which actually moves a ridden mob) applies it as well.
+        if (!this.level().isClientSide()) {
+            int slowdownTicks = this.entityData.get(DASH_SLOWDOWN_TICKS_DATA);
+            if (slowdownTicks > 0) {
+                setDashSlowdownTicks(slowdownTicks - 1);
+            }
         }
 
         if ("SLOW_FALL".equals(getChickenType())) {
