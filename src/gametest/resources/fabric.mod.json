@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "chikem-mod-gametest",
+  "version": "1.0.0",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "mr.bashyal.chikemmod.gametest.ChickemClientGameTest"
+    ]
+  },
+  "depends": {
+    "chikem-mod": "*",
+    "fabric-api": "*"
+  }
+}

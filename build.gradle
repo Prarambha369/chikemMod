@@ -27,6 +27,16 @@ loom {
     }
 }
 
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "${project.mod_id}-gametest"
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = true // the client test also starts a local dedicated server
+    }
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"

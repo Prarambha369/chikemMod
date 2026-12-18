@@ -94,7 +94,7 @@ public class ChickenmodBasicTest {
         assertEquals("26.4", props.getProperty("minecraft_version"));
         assertEquals("0.20.1", props.getProperty("loader_version"));
         assertEquals("0.169.4+26.4", props.getProperty("fabric_version"));
-        assertEquals("1.5.1", props.getProperty("mod_version"));
+        assertEquals("1.5.2", props.getProperty("mod_version"));
         assertEquals("chikem-mod", props.getProperty("mod_id"));
         assertNull(props.getProperty("yarn_mappings"), "yarn_mappings must be removed");
 

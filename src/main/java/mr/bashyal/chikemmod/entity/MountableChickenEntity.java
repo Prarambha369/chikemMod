@@ -2,9 +2,11 @@ package mr.bashyal.chikemmod.entity;
 
 import mr.bashyal.chikemmod.registry.ModEntities;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
@@ -171,8 +173,14 @@ public class MountableChickenEntity extends Chicken {
 
     public void performDash() {
         if (dashCooldown <= 0 && "DASH".equals(getChickenType())) {
-            Vec3 lookVec = this.getViewVector(1.0F);
+            // Not getViewVector: that uses head yaw, which the server never updates while ridden.
+            Vec3 lookVec = this.getLookAngle();
             this.setDeltaMovement(lookVec.x * 2.0, 0.5, lookVec.z * 2.0);
+            // The rider's client moves the chickem. Send the velocity now: syncVelocity is only read after
+            // the entity tick, where the server has already reset a ridden mob's velocity to zero.
+            if (getControllingPassenger() instanceof ServerPlayer rider) {
+                rider.connection.send(new ClientboundSetEntityMotionPacket(this));
+            }
             dashCooldown = 100;
             dashSlowdown = true;
         }
