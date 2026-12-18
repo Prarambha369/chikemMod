@@ -68,7 +68,7 @@ Four lore-rich Special Chickems you can breed and ride:
 Hatched from an egg that rolled into a lightning scar during a mesa storm, Swiftwing learned to read the wind before it could walk. It does not run — it chases weather, ferrying swift seeds to barren soil and scouting clear skies for the flock. Ability: fastest mount in the flock. Drawback: fragile — one less heart than a normal chicken.
 
 ### Dashclaw — The Ambush Striker
-Born in a fox-raided coop, Dashclaw survived by striking first and vanishing. Its golden leg feathers are scar tissue from the night it escaped. It asks no fight — only distance. Ability: recharging dash burst. Drawback: brief slowdown after each dash.
+Born in a fox-raided coop, Dashclaw survived by striking first and vanishing. Its golden leg feathers are scar tissue from the night it escaped. It asks no fight — only distance. Ability: recharging dash burst.
 
 ### Featherfall — The Quiet Descent
 An ancient city's last chick, found sleeping in a clean chest guarded by a sculk warden who never woke her. She learned that the safest way down is to be too quiet to notice. Ability: fall-damage immune, glides while falling. Drawback: slow on ground and in air.
